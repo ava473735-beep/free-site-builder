@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4f0">
+    <link rel="icon" href="data:,">
+    <title>Canvas — Free website builder</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Canvas home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>canvas</span>
+      </a>
+      <div class="topbar-center"><span class="save-dot"></span><span id="save-status">Saved on this device</span></div>
+      <div class="topbar-actions">
+        <span class="free-pill"><span>✦</span> Free forever</span>
+        <button class="button button-dark" id="download-button" type="button">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2.5v9m0 0 3.5-3.5M10 11.5 6.5 8M3.5 13v3.5h13V13"/></svg>
+          Download site
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="editor">
+        <div class="editor-heading">
+          <div>
+            <p class="eyebrow">YOUR WORKSPACE</p>
+            <h1>Make it yours<span>.</span></h1>
+          </div>
+          <button class="icon-button" id="reset-button" type="button" aria-label="Reset to starter design" title="Reset starter design">
+            <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3.5 9.5a6.5 6.5 0 1 1 1.7 4.4M3.5 4.5v5h5"/></svg>
+          </button>
+        </div>
+        <p class="editor-intro">A lovely little website, made by you. Changes show up instantly.</p>
+
+        <form id="site-form">
+          <section class="form-section">
+            <div class="section-title"><span class="step-number">01</span><h2>Your words</h2></div>
+            <label class="field-label" for="site-name">Site name</label>
+            <input id="site-name" name="siteName" type="text" maxlength="48" autocomplete="off">
+            <label class="field-label" for="eyebrow">Small intro</label>
+            <input id="eyebrow" name="eyebrow" type="text" maxlength="64" autocomplete="off">
+            <label class="field-label" for="headline">Big headline</label>
+            <textarea id="headline" name="headline" rows="3" maxlength="120"></textarea>
+            <label class="field-label" for="description">A little more about it</label>
+            <textarea id="description" name="description" rows="3" maxlength="240"></textarea>
+          </section>
+
+          <section class="form-section">
+            <div class="section-title"><span class="step-number">02</span><h2>Your call to action</h2></div>
+            <label class="field-label" for="button-text">Button text</label>
+            <input id="button-text" name="buttonText" type="text" maxlength="32" autocomplete="off">
+            <label class="field-label" for="button-link">Button link</label>
+            <input id="button-link" name="buttonLink" type="text" maxlength="160" placeholder="https:// or #contact" autocomplete="url">
+          </section>
+
+          <section class="form-section form-section-last">
+            <div class="section-title"><span class="step-number">03</span><h2>Pick your style</h2></div>
+            <label class="field-label" for="accent">Accent color</label>
+            <div class="color-control">
+              <input id="accent" name="accent" type="color" aria-label="Accent color">
+              <span id="accent-value"></span>
+              <span class="color-hint">Make it pop</span>
+            </div>
+            <label class="field-label" for="font">Typography</label>
+            <select id="font" name="font">
+              <option value="Manrope">Manrope — Modern</option>
+              <option value="Georgia">Georgia — Classic</option>
+              <option value="Arial">Arial — Simple</option>
+            </select>
+          </section>
+        </form>
+
+        <div class="editor-note">
+          <span class="note-icon" aria-hidden="true">✳</span>
+          <p>Your work saves automatically in this browser. Download your site anytime—it's yours to keep.</p>
+        </div>
+      </aside>
+
+      <section class="preview-area" aria-label="Website preview">
+        <div class="preview-toolbar">
+          <div class="preview-label"><span class="preview-live"></span> LIVE PREVIEW</div>
+          <div class="device-switch" role="group" aria-label="Preview size">
+            <button type="button" class="device-button active" data-size="desktop" aria-label="Desktop preview" aria-pressed="true" title="Desktop">
+              <svg aria-hidden="true" viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="10.5" rx="1.5"/><path d="M7 17h6m-3-3v3"/></svg>
+            </button>
+            <button type="button" class="device-button" data-size="mobile" aria-label="Mobile preview" aria-pressed="false" title="Mobile">
+              <svg aria-hidden="true" viewBox="0 0 20 20"><rect x="5.5" y="2.5" width="9" height="15" rx="2"/><path d="M9 14.5h2"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="preview-stage">
+          <div class="browser-frame" id="browser-frame">
+            <div class="browser-chrome" aria-hidden="true">
+              <div class="window-dots"><i></i><i></i><i></i></div>
+              <div class="address-bar"><span class="lock-icon">⌑</span> your-site.example</div>
+              <span class="browser-menu">···</span>
+            </div>
+            <iframe id="site-preview" title="Live preview of your website" sandbox="allow-same-origin"></iframe>
+          </div>
+        </div>
+        <div class="preview-caption"><span class="caption-sparkle">✦</span> A real website, ready to go wherever you want.</div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
